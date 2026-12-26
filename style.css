@@ -95,14 +95,9 @@ body {
 }
 
 /* ---- card shell ---- */
-.introbox,
-.contact-me-box,
-.projects-section,
-.resume-box,
-.joke-box,
-.arsenal-box,
-.academics,
-.experiences-box {
+.col > div {
+  position: relative;
+  isolation: isolate;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -112,25 +107,43 @@ body {
   box-shadow: 0 14px 36px color-mix(in srgb, var(--bg) 45%, transparent);
   transition:
     transform 0.25s ease,
-    background 0.25s ease,
-    border-color 0.25s ease;
+    background 0.25s ease;
 }
 
-.introbox:hover,
-.contact-me-box:hover,
-.projects-section:hover,
-.joke-box:hover,
-.arsenal-box:hover,
-.academics:hover,
-.experiences-box:hover {
-  transform: translateY(-3px);
-  background: var(--card-2);
-  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+@property --wave-radius {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
 }
 
-.resume-box:hover {
-  background: var(--card-2);
-  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+@media (any-hover: hover) {
+  .col > div:hover {
+    background: var(--card-2);
+  }
+}
+
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+  .col > div:hover {
+    transform: translateY(-3px);
+  }
+
+  /* Light up the circuit branches from the pointer's entry point. */
+  .col > div::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0;
+    background: url("assets/circuit.svg") repeat;
+    --edge-mask: linear-gradient(to right, black, #0005 36px, #0005 calc(100% - 36px), black),
+      linear-gradient(black, transparent 30px, transparent calc(100% - 30px), black);
+    mask-composite: intersect, add;
+    mask-image: radial-gradient(circle at var(--entry-x) var(--entry-y),
+      transparent calc(var(--wave-radius) - 95px), black var(--wave-radius),
+      transparent calc(var(--wave-radius) + 24px)), var(--edge-mask);
+  }
 }
 
 .eyebrow {
@@ -219,7 +232,6 @@ body {
   cursor: pointer;
   transition:
     background 0.15s ease,
-    border-color 0.15s ease,
     transform 0.15s ease;
 }
 
@@ -256,14 +268,12 @@ body {
   text-decoration: none;
   transition:
     transform 0.15s ease,
-    border-color 0.15s ease,
     background 0.15s ease;
 }
 
 .project:hover {
   transform: translateY(-2px);
-  background: var(--card-2);
-  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  background-color: var(--card-2);
 }
 
 .project-icon {
@@ -285,17 +295,6 @@ body {
 
 .project-name {
   max-width: 16ch;
-}
-
-.project-more {
-  align-items: center;
-  justify-content: center;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.project-more .project-name {
-  max-width: none;
 }
 
 /* ---- link chips (resume) ---- */

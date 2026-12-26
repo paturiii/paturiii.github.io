@@ -22,16 +22,43 @@
                 
             </div>
 
-            <div class="contact-me-box">
-                <span class="eyebrow">&#10022; Contact</span>
-                <div class="card-title">Send a message</div>
-                <form class="contact-form" id="contact-form">
-                    <label class="contact-label" for="contact-email">Your email</label>
-                    <input class="contact-input" id="contact-email" type="email" name="email" placeholder="ppaturi24@gmail.com" required>
-                    <label class="contact-label" for="contact-message">Message</label>
-                    <textarea class="contact-input contact-textarea" id="contact-message" name="message" rows="3" placeholder="Say hi..." required></textarea>
-                    <button class="contact-send" type="submit">Send email</button>
-                </form>
+            <div class="academics">
+                <span class="eyebrow">&#10022; Academics</span>
+                <dl class="academic-meta">
+                    <div class="academic-row">
+                        <dt>School</dt>
+                        <dd>Wilfrid Laurier University</dd>
+                    </div>
+                    <div class="academic-row">
+                        <dt>Location</dt>
+                        <dd>Waterloo, ON</dd>
+                    </div>
+                    <div class="academic-row">
+                        <dt>Program</dt>
+                        <dd>B.Sc. Computer Science</dd>
+                    </div>
+                    <div class="academic-row">
+                        <dt>Minor</dt>
+                        <dd>Mathematics</dd>
+                    </div>
+                </dl>
+                <div class="academic-courses-label">Selected courses</div>
+                <div class="course-list">
+                    <span class="course">Data Structures I/II</span>
+                    <span class="course">Databases I/II</span>
+                    <span class="course">Operating Systems</span>
+                    <span class="course">Artificial Intelligence</span>
+                    <span class="course">Algorithms Design & Analysis</span>
+                    <span class="course">Machine Learning</span>
+                    <span class="course">Linear Algebra</span>
+                    <span class="course">Probability & Statistics</span>
+                    <span class="course">Calculus I/II/III</span>
+                    <span class="course">Regression Analysis</span>
+                    <span class="course">Data Mining</span>
+                    <span class="course">Programming for Big Data</span>
+                    <span class="course">Data Visualization</span>
+
+                </div>
             </div>
         </div>
 
@@ -62,8 +89,14 @@
                         </span>
                         <span class="project-name">Wander - E2E Multi-Agent Travel Planner</span>
                     </a>
-                    <a class="project project-more" href="https://github.com/paturiii?tab=repositories" target="_blank" rel="noopener noreferrer">
-                        <span class="project-name">+9 more</span>
+                    <a class="project" href="https://chromewebstore.google.com/detail/autoapply/coenihhdebfeojfaaljgmjijgcieefec" target="_blank" rel="noopener noreferrer">
+                        <span class="project-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                                <path d="M3 9h18M9 14.5l2 2 4-4"/>
+                            </svg>
+                        </span>
+                        <span class="project-name">AutoApply - AI Job Search and Tracker</span>
                     </a>
                 </div>
             </div>
@@ -106,45 +139,6 @@
         </div>
 
         <div class="col col-3">
-            <div class="academics">
-                <span class="eyebrow">&#10022; Academics</span>
-                <dl class="academic-meta">
-                    <div class="academic-row">
-                        <dt>School</dt>
-                        <dd>Wilfrid Laurier University</dd>
-                    </div>
-                    <div class="academic-row">
-                        <dt>Location</dt>
-                        <dd>Waterloo, ON</dd>
-                    </div>
-                    <div class="academic-row">
-                        <dt>Program</dt>
-                        <dd>B.Sc. Computer Science</dd>
-                    </div>
-                    <div class="academic-row">
-                        <dt>Minor</dt>
-                        <dd>Mathematics</dd>
-                    </div>
-                </dl>
-                <div class="academic-courses-label">Selected courses</div>
-                <div class="course-list">
-                    <span class="course">Data Structures I/II</span>
-                    <span class="course">Databases I/II</span>
-                    <span class="course">Operating Systems</span>
-                    <span class="course">Artificial Intelligence</span>
-                    <span class="course">Algorithms Design & Analysis</span>
-                    <span class="course">Machine Learning</span>
-                    <span class="course">Linear Algebra</span>
-                    <span class="course">Probability & Statistics</span>
-                    <span class="course">Calculus I/II/III</span>
-                    <span class="course">Regression Analysis</span>
-                    <span class="course">Data Mining</span>
-                    <span class="course">Programming for Big Data</span>
-                    <span class="course">Data Visualization</span>
-                    
-                </div>
-            </div>
-
             <div class="experiences-box">
                 <span class="eyebrow">&#10022; Timeline</span>
                 <div class="card-title">Experiences</div>
@@ -178,6 +172,18 @@
                         <p>Freelance web dev taught me to code, design, and read clients' mind mostly after the deadline</p>
                     </div>
                 </div>
+            </div>
+
+            <div class="contact-me-box">
+                <span class="eyebrow">&#10022; Contact</span>
+                <div class="card-title">Send a message</div>
+                <form class="contact-form" id="contact-form">
+                    <label class="contact-label" for="contact-email">Your email</label>
+                    <input class="contact-input" id="contact-email" type="email" name="email" placeholder="ppaturi24@gmail.com" required>
+                    <label class="contact-label" for="contact-message">Message</label>
+                    <textarea class="contact-input contact-textarea" id="contact-message" name="message" rows="3" placeholder="Say hi..." required></textarea>
+                    <button class="contact-send" type="submit">Send email</button>
+                </form>
             </div>
         </div>
 
@@ -223,13 +229,46 @@
                 <h4>Joke of the day</h4>
                 <p>There are 10 types of people; those who understand binary and those who don't</p>
                 <p class="joke-"> - Ancient developer wisdom (probably carved in stone tablets)</p>
+            </div>
 
+            <div class="side-quests-box">
+                <span class="eyebrow">&#10022; Side Quests</span>
+                <div class="card-title">Beyond the IDE</div>
+                <div class="tool-list">
+                    <span class="tool">Basketball</span>
+                    <span class="tool">Astronomy</span>
+                    <span class="tool">Movies</span>
+                    <span class="tool">Soccer</span>
+                    <span class="tool">WLU</span>
+                    <span class="tool">Video Games</span>
+                </div>
             </div>
         </div>
 
     </div>
 
     <script>
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        document.querySelectorAll(".col > div").forEach((card) => {
+            let wave;
+
+            card.addEventListener("pointerenter", (event) => {
+                if (event.pointerType === "touch" || reducedMotion.matches) return;
+
+                const bounds = card.getBoundingClientRect();
+                const x = event.clientX - bounds.left + "px";
+                const y = event.clientY - bounds.top + "px";
+                card.style.setProperty("--entry-x", x);
+                card.style.setProperty("--entry-y", y);
+                // Let the wave finish after the pointer leaves the card.
+                wave?.cancel();
+                wave = card.animate([
+                    { "--wave-radius": "0px", opacity: 0.76 },
+                    { "--wave-radius": "480px", opacity: 0 }
+                ], { pseudoElement: "::after", duration: 1100, easing: "ease-out" });
+            });
+        });
+
         document.getElementById("contact-form").addEventListener("submit", function (event) {
             event.preventDefault();
 
