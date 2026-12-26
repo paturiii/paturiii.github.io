@@ -82,7 +82,9 @@ body {
   gap: 18px;
 }
 .col-1 {
-  padding-top: 150px;
+  --intro-offset: 150px;
+  position: relative;
+  padding-top: var(--intro-offset);
 }
 .col-2 {
   padding-top: 260px;
@@ -92,6 +94,93 @@ body {
 }
 .col-4 {
   padding-top: 60px;
+}
+
+/* ---- panther perched on Intro ---- */
+.panther {
+  display: block;
+  appearance: none;
+  position: absolute;
+  bottom: calc(100% - var(--intro-offset));
+  left: 6%;
+  width: min(86%, 232px);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.panther:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.panther img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.panther svg {
+  position: absolute;
+}
+
+/* The real image stays visible beneath the tinted copy, including its eye. */
+.panther::before,
+.panther::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/panther.png?v=2") center / contain no-repeat;
+  filter: url("#panther-ink");
+  clip-path: polygon(0 0, 100% 0, 100% 34%, 95.5% 34%, 95.5% 42%, 100% 42%, 100% 100%, 0 100%);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.panther:is(:focus-visible, :active)::before {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .panther:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panther::before {
+    transition: opacity 320ms ease;
+  }
+
+  .panther:is(:hover, :focus-visible)::before {
+    animation: panther-charge 670ms ease-out;
+  }
+
+  .panther::after {
+    transform: scale(1.1);
+    transition: transform 480ms ease-out, opacity 480ms ease-out;
+  }
+
+  .panther:active::after {
+    opacity: 0.7;
+    transform: scale(1);
+    transition: none;
+  }
+}
+
+@keyframes panther-charge {
+  0% { opacity: 0; }
+  45% { opacity: 1; }
+  68% { opacity: 0.68; }
+  100% { opacity: 1; }
+}
+
+@media (max-width: 1024px) {
+  .col-1 { --intro-offset: 0px; }
+  .panther { width: 106px; }
 }
 
 /* ---- card shell ---- */
