@@ -271,8 +271,7 @@ body {
     background 0.15s ease;
 }
 
-.project:hover {
-  transform: translateY(-2px);
+.project:is(:hover, :focus-visible) {
   background-color: var(--card-2);
 }
 
@@ -295,6 +294,124 @@ body {
 
 .project-name {
   max-width: 16ch;
+}
+
+/* Let the icon and title set the available space, even when titles wrap. */
+.project-art {
+  position: relative;
+  flex: 1 0 0;
+  width: 100%;
+  pointer-events: none;
+  opacity: 0.42;
+  transition: opacity 0.3s ease;
+}
+
+.project-art svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: calc(100% - 6px);
+  max-height: 52px;
+  fill: var(--accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.project:is(:hover, :focus-visible) .project-art {
+  opacity: 1;
+}
+
+.project-art .guide,
+.project-art .links,
+.project-art .lanes {
+  fill: none;
+  stroke: var(--muted);
+  opacity: 0.45;
+}
+
+.project-art .pose,
+.project-art .agents {
+  stroke: var(--accent);
+  stroke-width: 1.7;
+  fill: var(--inner);
+}
+
+.pose circle {
+  fill: var(--text);
+  stroke-width: 0.9;
+}
+
+/* Nested rotations keep the ankle planted and the joints connected. */
+.shin  { transform-origin: 46px 41px; --bend: 30deg; }
+.thigh { transform-origin: 46px 30px; --bend: -102deg; }
+.torso { transform-origin: 46px 19px; --bend: 97deg; }
+.arm   { transform-origin: 46px 10px; --bend: -66deg; }
+
+.points.light { fill: color-mix(in srgb, var(--accent), white 45%); }
+.points.pale { fill: var(--text); }
+.project-art .links { stroke: var(--accent); opacity: 0.8; }
+.signals { fill: var(--text); opacity: 0; }
+.project-art .headers { stroke: var(--accent); stroke-width: 2; }
+.project-art .tickets { fill: var(--muted); opacity: 0.45; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Start as the parent circuit wave moves across the grid. */
+  .project:is(:hover, :focus-visible) {
+    --start: 140ms;
+    transform: translateY(-2px);
+  }
+
+  .project:is(:hover, :focus-visible) :is(.shin, .thigh, .torso, .arm) {
+    animation: squat 1.85s ease-in-out var(--start) infinite;
+  }
+
+  .project:is(:hover, :focus-visible) .points circle {
+    animation: cluster 1s cubic-bezier(.22,.8,.25,1) var(--start) both;
+  }
+
+  .project:is(:hover, :focus-visible) .signals {
+    opacity: 1;
+  }
+
+  .project:is(:hover, :focus-visible) .signals circle {
+    animation: relay 1.8s linear var(--start) infinite both;
+  }
+
+  .project:is(:hover, :focus-visible) .application {
+    animation: advance 2.2s ease-in-out var(--start) both;
+  }
+}
+
+@keyframes squat {
+  0%, 90%, 100% { transform: rotate(0); }
+  42%, 52% { transform: rotate(var(--bend)); }
+}
+
+@keyframes cluster {
+  to { transform: translate(var(--dx), var(--dy)); }
+}
+
+@keyframes relay {
+  0%, 92%, 100% { opacity: 0; }
+  10%, 80% { opacity: 1; }
+  0% { transform: translate(0, 0); }
+  23% { transform: translate(21px, var(--fork, -15px)); }
+  46% { transform: translate(40px, 0); }
+  69% { transform: translate(60px, var(--fork, -15px)); }
+  92%, 100% { transform: translate(80px, 0); }
+}
+
+@keyframes advance {
+  0%, 8% { transform: translate(0, 0); }
+  23% { transform: translate(15px, -3px) rotate(-3deg); }
+  40%, 57% { transform: translate(30px, 11px); }
+  76% { transform: translate(45px, -2px) rotate(-3deg); }
+  92%, 100% { transform: translate(60px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-art { transition: none; }
 }
 
 /* ---- link chips (resume) ---- */
@@ -548,4 +665,15 @@ a.linkrow:hover {
   .container {
     grid-template-columns: 1fr;
   }
+}
+
+/* Allow wrapped project names and the illustration to share narrow rows. */
+@media (max-width: 386px) {
+  .projects-section .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .project { width: 100%; min-width: 0; }
+  .project-art { min-height: 38px; }
 }
