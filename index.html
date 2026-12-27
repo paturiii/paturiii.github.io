@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prithvi Paturi </title>
-    <link rel="stylesheet" href="/style.css?v=panther2">
+    <link rel="stylesheet" href="/style.css?v=waves">
     <link rel="icon" type="image/png" href="assets/rubber-duck.png">
 
 </head>
@@ -348,22 +348,25 @@
     <script>
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
         document.querySelectorAll(".col > div").forEach((card) => {
-            let wave;
-
             card.addEventListener("pointerenter", (event) => {
                 if (event.pointerType === "touch" || reducedMotion.matches) return;
 
                 const bounds = card.getBoundingClientRect();
                 const x = event.clientX - bounds.left + "px";
                 const y = event.clientY - bounds.top + "px";
-                card.style.setProperty("--entry-x", x);
-                card.style.setProperty("--entry-y", y);
-                // Let the wave finish after the pointer leaves the card.
-                wave?.cancel();
-                wave = card.animate([
+                // Each entry gets its own origin so earlier waves can finish.
+                const wave = document.createElement("span");
+                wave.className = "circuit-wave";
+                wave.setAttribute("aria-hidden", "true");
+                wave.style.setProperty("--entry-x", x);
+                wave.style.setProperty("--entry-y", y);
+                card.append(wave);
+
+                const animation = wave.animate([
                     { "--wave-radius": "0px", opacity: 0.82 },
                     { "--wave-radius": "480px", opacity: 0 }
-                ], { pseudoElement: "::after", duration: 1100, easing: "ease-out" });
+                ], { duration: 1100, easing: "ease-out" });
+                animation.onfinish = animation.oncancel = () => wave.remove();
             });
         });
 

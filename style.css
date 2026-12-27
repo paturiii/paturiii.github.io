@@ -217,8 +217,7 @@ body {
   }
 
   /* Light up the circuit branches from the pointer's entry point. */
-  .col > div::after {
-    content: "";
+  .circuit-wave {
     position: absolute;
     inset: 0;
     border-radius: inherit;
