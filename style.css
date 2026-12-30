@@ -55,8 +55,7 @@ body {
   pointer-events: none;
 }
 
-.name::before {
-  content: "\2726  Hello, I'm";
+.greeting {
   display: block;
   font-size: 14px;
   font-weight: 500;
@@ -143,6 +142,24 @@ body {
       transparent calc(var(--wave-radius) - 95px), black var(--wave-radius),
       transparent calc(var(--wave-radius) + 24px)), var(--edge-mask);
   }
+}
+
+.greeting::before,
+.eyebrow::before,
+.joke-icon::before {
+  content: "✦";
+  display: inline-block;
+  letter-spacing: normal;
+  line-height: 1;
+  transform: rotate(45deg);
+}
+
+.greeting::before {
+  margin-right: 0.25em;
+}
+
+.eyebrow::before {
+  margin-right: 0.6em;
 }
 
 .eyebrow {
